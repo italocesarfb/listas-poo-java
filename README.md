@@ -66,3 +66,39 @@ Repositório criado para organizar as resoluções das listas de Programação O
       if (obj instanceof ClasseFilha) {
           ((ClasseFilha) obj).metodoExclusivo();
       }
+
+### 6. Leitura de Dados no Terminal (`Scanner`)
+* **Importação no topo do arquivo (antes de `public class`):**
+  `import java.util.Scanner;`
+* **Instanciação e leitura básica:**
+
+      Scanner sc = new Scanner(System.in);
+      String texto = sc.nextLine();      // lê a linha inteira (com espaços)
+      String palavra = sc.next();        // lê apenas uma palavra (até o espaço)
+      int inteiro = sc.nextInt();        // lê um número inteiro
+      double decimal = sc.nextDouble();  // lê um número decimal
+
+* **Pegadinha clássica do `Scanner` (Buffer do Enter):**
+  Se você ler um número (`nextInt()` ou `nextDouble()`) e logo depois ler um texto (`nextLine()`), o `nextLine()` engole o "Enter" sobrando e fica vazio. **Solução:** coloque um `sc.nextLine();` vazio entre eles para limpar o buffer.
+
+### 7. Como Pegar o Tamanho no `for` (Não Confunda!)
+* **Vetor (`int[]`, `String[]`, `Livro[]`):** `vetor.length` -> **SEM parênteses** (é atributo).
+* **Texto (`String`):** `texto.length()` -> **COM parênteses** (é método).
+* **Lista Dinâmica (`ArrayList`):** `lista.size()` -> usa **`.size()`** (precisa de `import java.util.ArrayList;`).
+
+### 8. Resumo dos Pilares de POO & Pegadinhas de Prova
+* **Modificadores de Acesso (Visibilidade):**
+  * `private` -> só a própria classe acessa (protege atributos no Encapsulamento; exige `get` e `set`).
+  * `protected` -> a própria classe **e as classes filhas (`extends`)** acessam direto.
+  * `public` -> qualquer classe do projeto acessa.
+* **Herança (`extends` e `super`):**
+  * Subclasse herda atributos e métodos não-privados da superclasse, mas **não herda construtores**.
+  * `super(arg1, arg2);` chama o construtor da mãe e **tem que ser a 1ª linha** do construtor da filha.
+  * `super.metodo()` chama a versão da mãe (só funciona se o método da mãe **não** for `abstract`).
+* **Classes e Métodos Abstratos (`abstract`):**
+  * Classe `abstract` **não pode ser instanciada** (`new ClasseAbstrata()` dá erro), mas **pode ser tipo de variável ou vetor** (`ClasseAbstrata[] lista = new ClasseAbstrata[5];`).
+  * Método `abstract` não tem corpo `{}` na mãe e **obriga** toda filha concreta a implementar com `@Override`.
+* **Polimorfismo (Sobrecarga vs. Sobrescrita):**
+  * **Sobrecarga (*Overload*):** mesmo nome de método na mesma classe, mas **parâmetros diferentes** (quantidade ou tipos).
+  * **Sobrescrita (*Override*):** filha reescreve um método da mãe com a **mesma assinatura** (nome, retorno e parâmetros idênticos).
+  * **Regra de Ouro:** O **tipo da variável** (lado esquerdo) define *quais métodos aparecem* para chamar; o **tipo do objeto criado com `new`** (lado direito) define *qual `@Override` vai rodar* na hora da execução.
